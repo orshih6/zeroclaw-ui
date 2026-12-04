@@ -136,7 +136,7 @@ browser ── https://chat.example.com ──> zeroclaw-ui container (nginx)
 - Telegram conversations are shown read-only on purpose: writing into them from here would
   mix two channels in one session.
 - Images only: ZeroClaw's `/api/upload` returns an `[IMAGE:<path>]` marker that goes into
-  the message text. The `chat` agent's model (claude-chat) takes no images, so the attach button is hidden for it. It is not tool-less: both agents share the `tools` bundle and the `assistant` risk profile; `chat` calls tools as text, which ZeroClaw sometimes fails to parse.
+  the message text. The `chat` agent's model (claude-chat) took no images, so the attach button is hidden for an agent named `chat` (that agent was retired with claude-chat on 2026-12-04). It is not tool-less: both agents share the `tools` bundle and the `assistant` risk profile; `chat` calls tools as text, which ZeroClaw sometimes fails to parse.
 - **Instructions are ZeroClaw's workspace files** (`USER.md`, `AGENTS.md`, `SOUL.md`, …) through
   `/api/personality`. A save sends the file's time when it was opened; ZeroClaw answers 409
   if it changed since (the agent edits these files itself), shown as "changed somewhere
